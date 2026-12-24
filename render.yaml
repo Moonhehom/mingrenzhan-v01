@@ -1,0 +1,16 @@
+# Render Blueprint：在 Render 新建 Blueprint 并指向本仓库即可
+# 房间状态保存在内存中，请保持单实例运行
+services:
+  - type: web
+    name: mingrenzhan-v01
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --omit=dev --no-audit --no-fund
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
