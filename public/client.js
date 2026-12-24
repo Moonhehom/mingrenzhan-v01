@@ -20,10 +20,10 @@ function render(){
  $("playerCount").textContent=state.players.length+"/5";
  const me=state.players.find(p=>p.id===myId),host=state.players[0]?.id===myId;
  $("startBtn").classList.toggle("hidden",!(host&&state.phase==="lobby"));
- $("startBtn").disabled=state.players.length<4;
+ $("startBtn").disabled=state.players.length<2;
  $("restartBtn").classList.toggle("hidden",!(host&&state.phase==="finished"));
  const turn=state.players[state.turn%state.players.length];$("turnName").textContent=turn?turn.name:"等待开战";
- $("turnHint").textContent=state.phase==="lobby"?"至少4位玩家，房主即可开始":state.phase==="finished"?"本局已经结束":(isMineTurn()?"轮到你了，发动技能或落子！":"等待对手行动");
+ $("turnHint").textContent=state.phase==="lobby"?"至少2位玩家，房主即可开始":state.phase==="finished"?"本局已经结束":(isMineTurn()?"轮到你了，发动技能或落子！":"等待对手行动");
  $("boardState").textContent=state.phase==="lobby"?"等待开战":state.phase==="finished"?"战局结束":(isMineTurn()?"你的回合":"对手回合");
  const hero=state.currentHero;
  $("heroName").textContent=hero?.name||"等待名人降临";$("heroTitle").textContent=hero?.title||"—";$("skillName").textContent=hero?.skill||"专属技能";$("skillDesc").textContent=hero?.desc||"游戏开始后，每回合随机抽取一位名人。";$("heroPortrait").textContent=hero?.name?.slice(0,1)||"?";
