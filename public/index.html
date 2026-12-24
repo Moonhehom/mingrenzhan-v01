@@ -15,12 +15,12 @@
     <div class="action-card"><h2>创建战局</h2><label>你的昵称</label><input id="createName" maxlength="12" placeholder="输入一个响亮的名字"><button id="createBtn" class="primary">创建房间 <span>↗</span></button></div>
     <div class="action-card"><h2>加入战局</h2><label>你的昵称</label><input id="joinName" maxlength="12" placeholder="输入你的昵称"><label>房间邀请码</label><input id="roomCode" maxlength="6" placeholder="例如 A8K2QZ" class="code-input"><button id="joinBtn" class="secondary">加入朋友的房间 →</button></div>
   </div>
-  <div class="rules"><span>15 × 15 棋盘</span><span>4–5 位玩家</span><span>每回合随机名人</span><span>五子连珠获胜</span></div>
+  <div class="rules"><span>15 × 15 棋盘</span><span>2–5 位玩家</span><span>每回合随机名人</span><span>五子连珠获胜</span></div>
 </section>
 <section id="game" class="game hidden">
   <div class="game-top"><div><div class="eyebrow">LIVE BATTLE</div><h1>名人棋局</h1></div><div class="room-tag">房间 <b id="roomLabel">------</b><button id="copyRoom">复制邀请码</button></div></div>
   <div class="game-layout">
-    <aside class="side left"><div class="side-title">参战名册 <small id="playerCount">0/5</small></div><div id="players"></div><div class="turn-card"><div class="eyebrow">CURRENT TURN</div><b id="turnName">等待开战</b><span id="turnHint">房主需要至少4位玩家才能开始</span></div><button id="startBtn" class="primary hidden">开始游戏</button><button id="restartBtn" class="secondary hidden">再来一局</button></aside>
+    <aside class="side left"><div class="side-title">参战名册 <small id="playerCount">0/5</small></div><div id="players"></div><div class="turn-card"><div class="eyebrow">CURRENT TURN</div><b id="turnName">等待开战</b><span id="turnHint">房主需要至少2位玩家才能开始</span></div><button id="startBtn" class="primary hidden">开始游戏</button><button id="restartBtn" class="secondary hidden">再来一局</button></aside>
     <section class="board-wrap"><div class="board-heading"><span>战场 · 第一号棋盘</span><span id="boardState">等待玩家加入</span></div><div class="board-frame"><div id="board" class="board" aria-label="15乘15棋盘"></div></div><div class="board-legend"><span><i class="land-dot"></i>陆地</span><span><i class="sea-dot"></i>海洋</span><span><i class="ruin-dot"></i>遗迹</span><span>点击空格落子 / 选择技能目标</span></div></section>
     <aside class="side right"><div class="hero-card"><div class="eyebrow">THIS TURN'S LEGEND</div><div class="hero-portrait" id="heroPortrait">?</div><h2 id="heroName">等待名人降临</h2><div id="heroTitle" class="hero-title">—</div><div class="skill-name" id="skillName">专属技能</div><p id="skillDesc">游戏开始后，每回合随机抽取一位名人。</p><button id="skillBtn" class="skill-button" disabled>释放技能</button><small id="skillStatus">每回合可免费释放一次技能</small></div>
       <div class="log-card"><div class="side-title">战局记录</div><div id="log"></div></div></aside>
@@ -28,6 +28,6 @@
 </section>
 <div id="toast" class="toast"></div>
 </main>
-<footer>名人战 v0.1 · 一局棋，万种历史 <span>DESIGNED FOR FRIENDS</span></footer>
+<footer>名人战 v0.1.1 · 一局棋，万种历史 <span>DESIGNED FOR FRIENDS</span></footer>
 <script src="client.js"></script>
 </body></html>
