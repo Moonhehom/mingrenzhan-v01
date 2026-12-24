@@ -77,7 +77,7 @@ function handle(room, ws, msg) {
   const p=player(room,ws);
   if(msg.type==="start") {
     if(!p || room.players[0].id!==p.id) return fail(ws,"只有房主可以开始游戏。");
-    if(room.players.length<4) return fail(ws,"至少需要4名玩家才能开始。");
+    if(room.players.length<2) return fail(ws,"至少需要2名玩家才能开始。");
     if(room.phase!=="lobby") return;
     beginTurn(room); broadcast(room); return;
   }
@@ -190,4 +190,4 @@ wss.on("connection", ws=>{
     if(room.players.every(x=>!x.ws)) rooms.delete(room.id);
   });
 });
-server.listen(PORT,"0.0.0.0",()=>console.log(`名人战 v0.1 running at http://localhost:${PORT}`));
+server.listen(PORT, "0.0.0.0", ()=>console.log(`名人战 v0.1 running on port ${PORT}`));
